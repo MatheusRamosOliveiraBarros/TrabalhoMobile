@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F4F8"
+    tools:context=".HomeFragment">
+
+    <!-- Seletor de Data -->
+    <ImageView
+        android:id="@+id/ivArrowLeft"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:padding="8dp"
+        android:src="@drawable/ic_arrow_left"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="16dp" />
+
+    <TextView
+        android:id="@+id/tvCurrentDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/design_default_color_on_surface"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/ivArrowLeft"
+        app:layout_constraintBottom_toBottomOf="@id/ivArrowLeft"
+        app:layout_constraintStart_toEndOf="@id/ivArrowLeft"
+        app:layout_constraintEnd_toStartOf="@id/ivArrowRight"
+        tools:text="Sep 30, 2024" />
+
+    <ImageView
+        android:id="@+id/ivArrowRight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:src="@drawable/ic_arrow_right"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivArrowLeft"
+        app:layout_constraintBottom_toBottomOf="@id/ivArrowLeft"
+        android:layout_marginEnd="16dp" />
+
+    <!-- Indicador de Progresso Circular -->
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress_circular"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="24dp"
+        app:indicatorSize="200dp"
+        app:trackThickness="16dp"
+        app:trackCornerRadius="8dp"
+        app:indicatorColor="#1976D2"
+        app:trackColor="#BDBDBD"
+        app:layout_constraintTop_toBottomOf="@id/tvCurrentDate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_progress_percentage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/progress_circular"
+        app:layout_constraintBottom_toBottomOf="@id/progress_circular"
+        app:layout_constraintStart_toStartOf="@id/progress_circular"
+        app:layout_constraintEnd_toEndOf="@id/progress_circular"
+        tools:text="56%" />
+
+    <!-- Cartões de Informação (Dashboard) -->
+    <LinearLayout
+        android:id="@+id/dashboard_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@+id/progress_circular"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingStart="8dp" android:paddingEnd="8dp">
+
+        <androidx.cardview.widget.CardView style="@style/DashboardCard">
+            <LinearLayout style="@style/DashboardCardContent">
+                <TextView style="@style/DashboardCardTitle" android:text="Meta Diária"/>
+                <TextView android:id="@+id/tvDailyGoalValue" style="@style/DashboardCardValue" tools:text="2700 ml"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        
+        <androidx.cardview.widget.CardView style="@style/DashboardCard">
+            <LinearLayout style="@style/DashboardCardContent">
+                <TextView style="@style/DashboardCardTitle" android:text="Atingido"/>
+                <TextView android:id="@+id/tvAchievedValue" style="@style/DashboardCardValue" tools:text="1500 ml"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView style="@style/DashboardCard">
+            <LinearLayout style="@style/DashboardCardContent">
+                <TextView style="@style/DashboardCardTitle" android:text="Falta"/>
+                <TextView android:id="@+id/tvToGoValue" style="@style/DashboardCardValue" tools:text="1200 ml"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+    <!-- Botões de Adicionar -->
+    <TextView
+        android:id="@+id/add_water_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Adicionar Consumo"
+        android:textStyle="bold"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintTop_toBottomOf="@id/dashboard_layout"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/bottomButtonsLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/add_water_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <com.google.android.material.button.MaterialButton style="@style/AddWaterButton.Big" android:id="@+id/btnAdd100ml" android:text="100ml"/>
+        <com.google.android.material.button.MaterialButton style="@style/AddWaterButton.Big" android:id="@+id/btnAdd200ml" android:text="200ml"/>
+        <com.google.android.material.button.MaterialButton style="@style/AddWaterButton.Big" android:id="@+id/btnAdd300ml" android:text="300ml"/>
+        <com.google.android.material.button.MaterialButton style="@style/AddWaterButton.Big" android:id="@+id/btnAdd500ml" android:text="500ml"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/customButtonLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/bottomButtonsLayout"
+        app:layout_constraintStart_toStartOf="@id/bottomButtonsLayout"
+        app:layout_constraintEnd_toEndOf="@id/bottomButtonsLayout">
+
+        <com.google.android.material.button.MaterialButton style="@style/AddWaterButton.Big" android:id="@+id/btn_add_custom" android:text="Outro"/>
+
+    </LinearLayout>
+    
+     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnUndo"
+        style="@style/Widget.Material3.Button.TextButton.Icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Desfazer"
+        app:icon="@drawable/ic_undo"
+        app:layout_constraintTop_toBottomOf="@id/customButtonLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
